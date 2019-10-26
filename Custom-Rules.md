@@ -37,3 +37,13 @@ Extension methods are used like normal methods on IBouncer:
 var collection = new List<string>{"foo", "bar"};
 _bouncer.Contains("not included", collection);
 ```
+
+# Using IsTrue
+
+For rules, which are only needed once, you may also use IsTrue with a boolean expression.
+We do not recommend this approach, as it can easily create duplicate code.
+
+```cs
+var collection = new List<string>{"foo", "bar"};
+_bouncer.IsTrue(collection.Contains("not included"));
+```
